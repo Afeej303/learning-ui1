@@ -1,0 +1,6 @@
+{
+  "name": "sparkunit-stitch-web-app",
+  "private": true,
+  "scripts": { "build:css": "tailwindcss -c tailwind.config.cjs -i tailwind.css -o app.css --minify", "serve": "python3 -m http.server 4173" },
+  "devDependencies": { "tailwindcss": "file:/media/afeej/volume214/Afeej/Apps/tahfeedh/node_modules/tailwindcss" }
+}

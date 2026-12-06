@@ -1,0 +1,225 @@
+<!DOCTYPE html><html lang="en"><head>
+  <link rel="stylesheet" href="./app.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instant Score &amp; Reward Celebration — SparkUnit</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Alata&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes ringFill {
+      from { stroke-dashoffset: 339.292; }
+      to { stroke-dashoffset: 84.823; }
+    }
+    @keyframes confettiPop {
+      0% {
+        opacity: 0;
+        transform: scale(0.6) translateY(8px);
+      }
+      40% {
+        opacity: 1;
+        transform: scale(1.08) translateY(-4px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    @keyframes badgeFloat {
+      0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(8deg); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(10px) rotate(-8deg); }
+    }
+    .animate-ring-fill {
+      animation: ringFill 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .animate-confetti-pop {
+      animation: confettiPop 550ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .animate-badge-float {
+      animation: badgeFloat 360ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-ring-fill,
+      .animate-confetti-pop,
+      .animate-badge-float {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="relative min-h-screen flex flex-col justify-between bg-light-surface overflow-hidden">
+    <!-- Subtle Geometric Background Accents -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <svg class="absolute top-24 left-12 w-16 h-16 text-accent-sun opacity-80" viewBox="0 0 64 64" fill="currentColor">
+        <path d="M32 4 L39 25 L60 32 L39 39 L32 60 L25 39 L4 32 L25 25 Z"></path>
+      </svg>
+      <svg class="absolute top-36 right-14 w-20 h-20 text-light-secondary-container opacity-25" viewBox="0 0 64 64" fill="currentColor">
+        <circle cx="32" cy="32" r="24"></circle>
+      </svg>
+      <svg class="absolute bottom-24 left-20 w-14 h-14 text-success opacity-25" viewBox="0 0 64 64" fill="currentColor">
+        <rect x="12" y="12" width="40" height="40" rx="12" transform="rotate(18 32 32)"></rect>
+      </svg>
+      <svg class="absolute bottom-32 right-20 w-12 h-12 text-light-primary-container opacity-25" viewBox="0 0 64 64" fill="currentColor">
+        <polygon points="32,8 58,52 6,52"></polygon>
+      </svg>
+    </div>
+
+    <!-- Focused Task-Flow Header -->
+    <header class="w-full border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="max-w-5xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <!-- Left: Back & Unit Name -->
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <!-- COMPONENT: button-icon -->
+          <a href="student-home-all-subjects.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to unit overview" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="min-w-0">
+            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">AP Calculus AB · Unit 3</p>
+            <h1 class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Derivatives &amp; Chain Rule</h1>
+          </div>
+        </div>
+
+        <!-- Right: Completion Pill -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <div class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-success-container text-on-success-container font-label text-label-md tabular-nums">
+            <span class="material-symbols-outlined text-label-lg text-success" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">task_alt</span>
+            <span data-design-text-token="label-md">12 / 12 answered</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Celebration Stage -->
+    <main class="relative z-10 flex-1 w-full max-w-2xl mx-auto px-page-margin py-gutter-xl flex flex-col justify-center">
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 rounded-lg p-gutter-xl shadow-sm flex flex-col items-center text-center gap-gutter-lg">
+        <!-- Animated Score Ring & Confetti Sparkles -->
+        <div id="celebration-graphic" class="relative w-40 h-40 flex items-center justify-center">
+          <svg class="w-40 h-40" viewBox="0 0 160 160" aria-hidden="true">
+            <!-- Confetti shapes -->
+            <circle cx="24" cy="34" r="5" class="fill-light-secondary-container animate-confetti-pop" style="transform-box: fill-box; transform-origin: center;"></circle>
+            <rect x="132" y="26" width="9" height="9" rx="2" transform="rotate(24 136 30)" class="fill-light-primary animate-confetti-pop" style="transform-box: fill-box; transform-origin: center;"></rect>
+            <circle cx="140" cy="116" r="4" class="fill-success animate-confetti-pop" style="transform-box: fill-box; transform-origin: center;"></circle>
+            <rect x="18" y="114" width="8" height="8" rx="4" class="fill-light-primary-container animate-confetti-pop" style="transform-box: fill-box; transform-origin: center;"></rect>
+            <path d="M80 6 L84 14 L92 16 L84 18 L80 26 L76 18 L68 16 L76 14 Z" class="fill-light-secondary-container animate-confetti-pop" style="transform-box: fill-box; transform-origin: center;"></path>
+
+            <!-- Progress Ring Track -->
+            <circle cx="80" cy="80" r="54" fill="none" stroke-width="12" class="stroke-light-surface-container-high"></circle>
+            <!-- Progress Ring Fill (75% of 2*pi*54 = 339.292 -> offset 84.823) -->
+            <circle id="score-ring-arc" cx="80" cy="80" r="54" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="339.292" stroke-dashoffset="84.823" transform="rotate(-90 80 80)" stroke="currentColor" class="text-light-primary" style="transform-box: fill-box; transform-origin: center;"></circle>
+          </svg>
+
+          <!-- Center Score Readout -->
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span class="font-display text-display-lg text-light-on-surface tabular-nums" data-design-text-token="display-lg">75%</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">9 of 12</span>
+          </div>
+        </div>
+
+        <!-- Celebration Headline & Copy -->
+        <div class="flex flex-col items-center gap-gutter-sm max-w-md">
+          <h2 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+            Unit 3 complete!
+          </h2>
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Solid work—you mastered Product Rule and earned a 3-question streak bonus. Ready to close the last 3 gaps?
+          </p>
+        </div>
+
+        <!-- Reward Trio -->
+        <div class="w-full grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+          <!-- Reward 1: XP Earned -->
+          <div class="p-gutter-md rounded-md bg-accent-sun border border-light-secondary border-b-2 flex flex-col items-center gap-1 animate-badge-float">
+            <span class="material-symbols-outlined text-headline-md text-on-accent-sun" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">stars</span>
+            <span class="font-title text-title-lg text-on-accent-sun tabular-nums" data-design-text-token="title-lg">+180 XP</span>
+            <span class="font-label text-label-sm text-on-accent-sun" data-design-text-token="label-sm">150 base + 30 bonus</span>
+          </div>
+
+          <!-- Reward 2: Best Streak -->
+          <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center gap-1 animate-badge-float">
+            <span class="material-symbols-outlined text-headline-md text-light-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+            <span class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">3 streak</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Best run in Unit 3</span>
+          </div>
+
+          <!-- Reward 3: Unlocked Badge -->
+          <div class="p-gutter-md rounded-md bg-success-container border border-success flex flex-col items-center gap-1 animate-badge-float">
+            <span class="material-symbols-outlined text-headline-md text-success" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">workspace_premium</span>
+            <span class="font-title text-title-lg text-on-success-container" data-design-text-token="title-lg">New badge</span>
+            <span class="font-label text-label-sm text-on-success-container" data-design-text-token="label-sm">Chain Rule Explorer</span>
+          </div>
+        </div>
+
+        <!-- Primary & Secondary Actions -->
+        <div class="w-full pt-gutter-sm flex flex-col sm:flex-row items-center justify-center gap-gutter-md">
+          <!-- COMPONENT: button-secondary -->
+          <button id="replay-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-3 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-label-lg text-light-secondary" aria-hidden="true">celebration</span>
+            <span data-design-text-token="label-lg">Replay celebration</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <a href="personalized-study-recommendations.html" id="study-plan-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg">View study plan</span>
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </article>
+    </main>
+
+    <!-- Subtle Footer Note -->
+    <footer class="w-full py-gutter-md text-center">
+      <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+        Your results were shared with your teacher · Completed in 11m 42s
+      </span>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const replayBtn = document.getElementById('replay-btn');
+      const ringArc = document.getElementById('score-ring-arc');
+      const confettiItems = Array.from(document.querySelectorAll('.animate-confetti-pop'));
+
+      replayBtn.addEventListener('click', () => {
+        ringArc.classList.remove('animate-ring-fill');
+        void ringArc.offsetWidth;
+        ringArc.classList.add('animate-ring-fill');
+
+        confettiItems.forEach((el) => {
+          el.classList.remove('animate-confetti-pop');
+          void el.offsetWidth;
+          el.classList.add('animate-confetti-pop');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

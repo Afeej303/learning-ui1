@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="en"><head>
+  <link rel="stylesheet" href="./app.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Home — All Subjects · SparkUnit</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Alata&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes sparkSpring {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-spark-enter {
+      animation: sparkSpring 240ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-spark-enter {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="relative min-h-screen flex flex-col bg-light-surface overflow-hidden">
+    <!-- Subtle Geometric Background Accents -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <svg class="absolute top-28 right-12 w-16 h-16 text-accent-sun opacity-70" viewBox="0 0 64 64" fill="currentColor">
+        <path d="M32 4 L39 25 L60 32 L39 39 L32 60 L25 39 L4 32 L25 25 Z"></path>
+      </svg>
+      <svg class="absolute bottom-24 left-12 w-16 h-16 text-light-secondary-container opacity-25" viewBox="0 0 64 64" fill="currentColor">
+        <circle cx="32" cy="32" r="24"></circle>
+      </svg>
+    </div>
+
+    <!-- Student Global Header -->
+    <header class="relative z-10 w-full border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg flex-wrap">
+        <div class="flex items-center gap-gutter-md">
+          <a href="index.html" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface shrink-0" aria-label="Back to Role Selection">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-primary text-light-on-primary shrink-0">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">SparkUnit · Grade 11</p>
+            <h1 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Welcome back, Nia</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-accent-sun text-on-accent-sun border border-light-secondary border-b-2 font-label text-label-md">
+            <span class="material-symbols-outlined text-label-lg text-light-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+            <span data-design-text-token="label-md" class="tabular-nums">5 day streak</span>
+          </div>
+          <div class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-md tabular-nums">
+            <span class="material-symbols-outlined text-label-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">stars</span>
+            <span data-design-text-token="label-md">1,420 XP</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main All-Subjects Hub -->
+    <main class="relative z-10 flex-1 w-full max-w-6xl mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Join Test by Code Banner -->
+      <section class="bg-light-surface-container-lowest border-2 border-light-primary border-b-4 rounded-lg p-gutter-lg shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-1">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Join a live unit test</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Enter the 6-digit code from your teacher to open the test in its subject-tailored workspace.</p>
+        </div>
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <input id="join-code-input" type="text" value="482-910" aria-label="Class join code" class="w-36 px-gutter-md py-3 rounded border-2 border-light-outline-variant bg-light-surface-container-low font-mono text-mono-md text-light-on-surface text-center tabular-nums focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <a href="student-unit-test.html" id="join-now-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span id="join-now-label" data-design-text-token="label-lg">Join test</span>
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- All Subjects Grid -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md flex-wrap">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Your subjects (4)</h2>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Each subject adapts its test UI to its question types</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+
+          <!-- Subject 1: Mathematics -->
+          <article class="bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">functions</span>
+                  Mathematics
+                </span>
+                <span class="font-label text-label-sm text-light-secondary tabular-nums" data-design-text-token="label-sm">Due today · 12 Qs</span>
+              </div>
+              <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">AP Calculus AB · Unit 3: Chain Rule</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                UI mode: Equation card, numeric solver, step sequencer, and error spotter.
+              </p>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+              <span class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">Mastery: 75%</span>
+              <a href="student-unit-test.html" class="subject-launch-btn inline-flex items-center gap-gutter-xs px-gutter-md py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change ease-state-change" data-subject="Mathematics">
+                <span data-design-text-token="label-lg">Open Unit 3</span>
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Subject 2: World History -->
+          <article class="bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-accent-sun text-on-accent-sun font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">history_edu</span>
+                  History
+                </span>
+                <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">New · 8 Qs</span>
+              </div>
+              <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">World History · Industrial Revolution</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                UI mode: Split primary-source reader with highlightable evidence &amp; timeline builder.
+              </p>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+              <span class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">Mastery: 84%</span>
+              <a href="history-unit-test.html" class="subject-launch-btn inline-flex items-center gap-gutter-xs px-gutter-md py-3 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low active:scale-95 transition-transform duration-state-change ease-state-change" data-subject="History">
+                <span data-design-text-token="label-lg">Open Unit 5</span>
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Subject 3: Spanish Language -->
+          <article class="bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">translate</span>
+                  Languages
+                </span>
+                <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Practice · 10 Qs</span>
+              </div>
+              <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Spanish III · Preterite vs. Imperfect</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                UI mode: Audio dialogue player, clickable vocab hints, and tap-to-build sentences.
+              </p>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+              <span class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">Mastery: 68%</span>
+              <button type="button" class="subject-launch-btn inline-flex items-center gap-gutter-xs px-gutter-md py-3 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low active:scale-95 transition-transform duration-state-change ease-state-change" data-subject="Spanish">
+                <span data-design-text-token="label-lg">Open Unit 4</span>
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Subject 4: Biology -->
+          <article class="bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">biotech</span>
+                  Biology
+                </span>
+                <span class="font-label text-label-sm text-success tabular-nums" data-design-text-token="label-sm">Completed</span>
+              </div>
+              <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">AP Biology · Cellular Respiration</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                UI mode: Pathway diagram labeling, cause-effect matching, and lab data analysis.
+              </p>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+              <span class="font-label text-label-md text-success tabular-nums" data-design-text-token="label-md">Mastery: 92%</span>
+              <a href="language-unit-test.html" class="subject-launch-btn inline-flex items-center gap-gutter-xs px-gutter-md py-3 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low active:scale-95 transition-transform duration-state-change ease-state-change" data-subject="Biology">
+                <span data-design-text-token="label-lg">Review gaps</span>
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const joinBtn = document.getElementById('join-now-btn');
+      const joinLabel = document.getElementById('join-now-label');
+      const launchBtns = Array.from(document.querySelectorAll('.subject-launch-btn'));
+
+      joinBtn.addEventListener('click', () => {
+        joinLabel.textContent = 'Joining Unit 3...';
+        setTimeout(() => { joinLabel.textContent = 'Join test'; }, 1200);
+      });
+
+      launchBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const span = btn.querySelector('span[data-design-text-token="label-lg"]');
+          const prev = span.textContent;
+          span.textContent = 'Launching ' + btn.getAttribute('data-subject') + '...';
+          setTimeout(() => { span.textContent = prev; }, 1200);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
