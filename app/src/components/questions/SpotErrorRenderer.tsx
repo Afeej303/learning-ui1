@@ -1,6 +1,10 @@
 import React from 'react';
 
 interface Props {
+  isCorrect?: boolean | null;
+  isGraded?: boolean;
+  isCorrect?: boolean | null;
+  isGraded?: boolean;
   payload: {
     lines: string[];
   };

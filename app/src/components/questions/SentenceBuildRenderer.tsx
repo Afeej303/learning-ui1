@@ -1,6 +1,8 @@
 import React from 'react';
 
 interface Props {
+  isCorrect?: boolean | null;
+  isGraded?: boolean;
   payload: {
     sentenceTemplate: string; // e.g. "Cuando era niño, {blank} al parque los domingos."
     options: string[];

@@ -1,6 +1,8 @@
 import React from 'react';
 
 interface Props {
+  isCorrect?: boolean | null;
+  isGraded?: boolean;
   value: string;
   onChange: (value: string) => void;
   disabled?: boolean;

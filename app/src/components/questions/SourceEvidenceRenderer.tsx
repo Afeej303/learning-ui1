@@ -1,6 +1,8 @@
 import React from 'react';
 
 interface Props {
+  isCorrect?: boolean | null;
+  isGraded?: boolean;
   payload: {
     sourceTitle: string;
     sourceMetadata: string;

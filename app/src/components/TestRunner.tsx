@@ -11,6 +11,7 @@ interface Props {
 export const TestRunner: React.FC<Props> = ({ question, onAnswer, initialAnswer }) => {
   const [answer, setAnswer] = useState<any>(initialAnswer);
   const [isGraded, setIsGraded] = useState(false);
+  const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
   const Renderer = QuestionRegistry[question.type as QuestionType].Renderer;
 
   const handleAnswer = (newAnswer: any) => {
@@ -19,11 +20,9 @@ export const TestRunner: React.FC<Props> = ({ question, onAnswer, initialAnswer 
   };
 
   const grade = () => {
+    const correct = QuestionRegistry[question.type as QuestionType].grade(question.payload, answer);
+    setIsCorrect(correct);
     setIsGraded(true);
-    // Call the registry's grade function
-    const isCorrect = QuestionRegistry[question.type as QuestionType].grade(question.payload, answer);
-    console.log('Is correct:', isCorrect);
-    // In a real app, we'd show the animation here based on isCorrect.
   };
 
   return (
@@ -37,6 +36,8 @@ export const TestRunner: React.FC<Props> = ({ question, onAnswer, initialAnswer 
         value={answer}
         onChange={handleAnswer}
         disabled={isGraded}
+        isCorrect={isCorrect}
+        isGraded={isGraded}
       />
       
       {!isGraded && (
