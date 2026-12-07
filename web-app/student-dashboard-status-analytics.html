@@ -1,0 +1,532 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard — Status &amp; Analytics · SparkUnit</title>
+  <link rel="stylesheet" href="./app.css">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Alata&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes sparkSpring {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-spark-enter {
+      animation: sparkSpring 240ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-spark-enter {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="relative min-h-screen flex flex-col bg-light-surface overflow-hidden">
+    <!-- Subtle Geometric Background Accents -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <svg class="absolute top-28 right-12 w-16 h-16 text-accent-sun opacity-70" viewBox="0 0 64 64" fill="currentColor">
+        <path d="M32 4 L39 25 L60 32 L39 39 L32 60 L25 39 L4 32 L25 25 Z"></path>
+      </svg>
+      <svg class="absolute bottom-24 left-12 w-16 h-16 text-light-secondary-container opacity-25" viewBox="0 0 64 64" fill="currentColor">
+        <circle cx="32" cy="32" r="24"></circle>
+      </svg>
+    </div>
+
+    <!-- Student Global Header (matches StudentSubjectsHome shell) -->
+    <header class="relative z-10 w-full border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg flex-wrap">
+        <div class="flex items-center gap-gutter-md">
+          <a href="index.html" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface shrink-0" aria-label="Back to Role Selection">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-primary text-light-on-primary shrink-0">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">SparkUnit · Grade 11</p>
+            <h1 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Welcome back, Nia</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm flex-wrap">
+          <div class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-accent-sun text-on-accent-sun border border-light-secondary border-b-2 font-label text-label-md">
+            <span class="material-symbols-outlined text-label-lg text-light-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+            <span data-design-text-token="label-md" class="tabular-nums">5 day streak</span>
+          </div>
+          <div class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-md tabular-nums">
+            <span class="material-symbols-outlined text-label-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">stars</span>
+            <span data-design-text-token="label-md">1,420 XP</span>
+          </div>
+          <a href="student-home-all-subjects.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg">All subjects</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Student Dashboard -->
+    <main class="relative z-10 flex-1 w-full max-w-6xl mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Page Intro + Next Action -->
+      <section class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <h2 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Your learning status &amp; analytics</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Track your mastery across Bloom&#39;s thinking levels, weekly focus, and unit readiness.</p>
+        </div>
+        <a href="student-unit-test.html" id="practice-priority-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 shrink-0">
+          <span data-design-text-token="label-lg">Start Unit 3 check</span>
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+        </a>
+      </section>
+
+      <!-- Row 1: 4 Glanceable Status & Level Cards -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+        <!-- Card 1: Learning Level -->
+        <article class="h-full bg-light-surface-container-lowest border-2 border-light-primary border-b-4 rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Learning level</span>
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low text-light-primary shrink-0">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">military_tech</span>
+            </span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <p class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">Level 7 · Explorer</p>
+            <p class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">180 XP to Level 8</p>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-light-surface-container-high overflow-hidden">
+            <div class="h-full rounded-full bg-light-primary" style="width: 88%;"></div>
+          </div>
+        </article>
+
+        <!-- Card 2: Overall Mastery -->
+        <article class="h-full bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Overall mastery</span>
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-success-container text-on-success-container shrink-0">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">trending_up</span>
+            </span>
+          </div>
+          <div class="flex items-baseline gap-gutter-sm">
+            <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">80%</p>
+            <span class="font-label text-label-sm text-success tabular-nums" data-design-text-token="label-sm">+6% this week</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Across 4 active subjects</p>
+        </article>
+
+        <!-- Card 3: Focus & Pace -->
+        <article class="h-full bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Weekly study time</span>
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-accent-sun text-on-accent-sun shrink-0">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">schedule</span>
+            </span>
+          </div>
+          <div class="flex items-baseline gap-gutter-sm">
+            <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">4h 20m</p>
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">1m 18s / Q</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">84% first-try accuracy</p>
+        </article>
+
+        <!-- Card 4: Unit Tests Status -->
+        <article class="h-full bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Unit tests status</span>
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low text-light-secondary shrink-0">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">assignment_turned_in</span>
+            </span>
+          </div>
+          <div class="flex items-baseline gap-gutter-sm">
+            <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">14 / 16</p>
+            <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">1 due today</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">AP Calculus · Unit 3 ready</p>
+        </article>
+      </section>
+
+      <!-- Row 2: Bloom's Learning Levels (7 cols) + Weekly Activity & Accuracy (5 cols) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+        <!-- Left 7 cols: Learning Levels by Bloom's Taxonomy -->
+        <article class="lg:col-span-7 h-full bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 rounded-lg p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div>
+              <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Learning levels by Bloom&#39;s taxonomy</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Filter by subject to spot which thinking skills need practice.</p>
+            </div>
+          </div>
+
+          <!-- Subject Filter Chips -->
+          <div class="flex items-center gap-gutter-sm flex-wrap" role="tablist" aria-label="Filter Bloom&#39;s levels by subject">
+            <button type="button" role="tab" aria-selected="true" data-subject="all" class="subject-filter-btn px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+              <span data-design-text-token="label-md">All subjects</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-subject="math" class="subject-filter-btn px-3.5 py-1.5 rounded-full bg-light-surface-variant text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+              <span data-design-text-token="label-md">Mathematics</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-subject="history" class="subject-filter-btn px-3.5 py-1.5 rounded-full bg-light-surface-variant text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+              <span data-design-text-token="label-md">History</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-subject="languages" class="subject-filter-btn px-3.5 py-1.5 rounded-full bg-light-surface-variant text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+              <span data-design-text-token="label-md">Languages</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-subject="biology" class="subject-filter-btn px-3.5 py-1.5 rounded-full bg-light-surface-variant text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+              <span data-design-text-token="label-md">Biology</span>
+            </button>
+          </div>
+
+          <!-- 6 Bloom's Progress Rows -->
+          <div id="blooms-list" class="flex flex-col gap-gutter-md">
+            <div class="bloom-row flex flex-col gap-1.5" data-level="Remember">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">1. Remember</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Strong</span>
+                </div>
+                <span class="bloom-pct font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">94%</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-light-surface-container-high overflow-hidden">
+                <div class="bloom-bar h-full rounded-full bg-success" style="width: 94%;"></div>
+              </div>
+            </div>
+
+            <div class="bloom-row flex flex-col gap-1.5" data-level="Understand">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">2. Understand</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Strong</span>
+                </div>
+                <span class="bloom-pct font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">88%</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-light-surface-container-high overflow-hidden">
+                <div class="bloom-bar h-full rounded-full bg-success" style="width: 88%;"></div>
+              </div>
+            </div>
+
+            <div class="bloom-row flex flex-col gap-1.5" data-level="Apply">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">3. Apply</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-sm" data-design-text-token="label-sm">On track</span>
+                </div>
+                <span class="bloom-pct font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">79%</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-light-surface-container-high overflow-hidden">
+                <div class="bloom-bar h-full rounded-full bg-light-primary" style="width: 79%;"></div>
+              </div>
+            </div>
+
+            <div class="bloom-row flex flex-col gap-1.5" data-level="Analyze">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">4. Analyze</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-accent-sun text-on-accent-sun font-label text-label-sm" data-design-text-token="label-sm">Focus area</span>
+                </div>
+                <span class="bloom-pct font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">64%</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-light-surface-container-high overflow-hidden">
+                <div class="bloom-bar h-full rounded-full bg-light-secondary-container" style="width: 64%;"></div>
+              </div>
+            </div>
+
+            <div class="bloom-row flex flex-col gap-1.5" data-level="Evaluate">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">5. Evaluate</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-sm" data-design-text-token="label-sm">Growing</span>
+                </div>
+                <span class="bloom-pct font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">72%</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-light-surface-container-high overflow-hidden">
+                <div class="bloom-bar h-full rounded-full bg-light-primary" style="width: 72%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Insight Callout -->
+          <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">lightbulb</span>
+            <p id="bloom-insight-text" class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+              Your strongest skill is recall (94%), while Analyze (64%) is your biggest score booster—practice multi-step chain rule breakdowns and primary-source evidence matching.
+            </p>
+          </div>
+        </article>
+
+        <!-- Right 5 cols: Weekly Practice Rhythm & Accuracy -->
+        <article class="lg:col-span-5 h-full bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 rounded-lg p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-1">
+            <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Weekly practice rhythm</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Click any day to inspect questions solved and accuracy.</p>
+          </div>
+
+          <!-- Interactive 7-day Bar Chart -->
+          <div class="grid grid-cols-7 gap-gutter-sm items-end h-48 pt-gutter-md border-b border-light-outline-variant pb-gutter-sm">
+            <button type="button" data-day="Mon" data-mins="30" data-qs="14" data-acc="79%" class="day-bar-btn flex flex-col items-center justify-end gap-2 h-full group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+              <div class="w-full max-w-8 rounded-t bg-light-surface-container-low group-hover:bg-light-primary transition-colors duration-state-change" style="height: 50%;"></div>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Mon</span>
+            </button>
+            <button type="button" data-day="Tue" data-mins="42" data-qs="20" data-acc="85%" class="day-bar-btn flex flex-col items-center justify-end gap-2 h-full group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+              <div class="w-full max-w-8 rounded-t bg-light-surface-container-low group-hover:bg-light-primary transition-colors duration-state-change" style="height: 70%;"></div>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Tue</span>
+            </button>
+            <button type="button" data-day="Wed" data-mins="25" data-qs="12" data-acc="83%" class="day-bar-btn flex flex-col items-center justify-end gap-2 h-full group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+              <div class="w-full max-w-8 rounded-t bg-light-surface-container-low group-hover:bg-light-primary transition-colors duration-state-change" style="height: 42%;"></div>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Wed</span>
+            </button>
+            <button type="button" data-day="Thu" data-mins="54" data-qs="24" data-acc="92%" class="day-bar-btn flex flex-col items-center justify-end gap-2 h-full group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+              <div class="w-full max-w-8 rounded-t bg-light-primary transition-colors duration-state-change" style="height: 90%;"></div>
+              <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Thu</span>
+            </button>
+            <button type="button" data-day="Fri" data-mins="38" data-qs="18" data-acc="86%" class="day-bar-btn flex flex-col items-center justify-end gap-2 h-full group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+              <div class="w-full max-w-8 rounded-t bg-light-surface-container-low group-hover:bg-light-primary transition-colors duration-state-change" style="height: 64%;"></div>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Fri</span>
+            </button>
+            <button type="button" data-day="Sat" data-mins="46" data-qs="22" data-acc="88%" class="day-bar-btn flex flex-col items-center justify-end gap-2 h-full group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+              <div class="w-full max-w-8 rounded-t bg-light-secondary-container transition-colors duration-state-change" style="height: 78%;"></div>
+              <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Sat</span>
+            </button>
+            <button type="button" data-day="Sun" data-mins="25" data-qs="10" data-acc="80%" class="day-bar-btn flex flex-col items-center justify-end gap-2 h-full group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+              <div class="w-full max-w-8 rounded-t bg-light-surface-container-low group-hover:bg-light-primary transition-colors duration-state-change" style="height: 44%;"></div>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Sun</span>
+            </button>
+          </div>
+
+          <!-- Selected Day Readout -->
+          <div id="day-readout" class="p-gutter-md rounded-md bg-light-surface-container-low flex items-center justify-between gap-gutter-md">
+            <div>
+              <p id="day-readout-title" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Thursday · Peak focus day</p>
+              <p id="day-readout-meta" class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">54 min · 24 questions solved</p>
+            </div>
+            <span id="day-readout-acc" class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md tabular-nums" data-design-text-token="label-md">92% accuracy</span>
+          </div>
+
+          <!-- Compact Speed vs Accuracy Summary -->
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest">
+              <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Questions this week</p>
+              <p class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">120 Qs</p>
+            </div>
+            <div class="p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest">
+              <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Hint-free solves</p>
+              <p class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">82%</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Row 3: Subject Mastery Breakdown (7 cols) + Earned Badges & Next Milestone (5 cols) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+        <!-- Left 7 cols: Subject Mastery -->
+        <article class="lg:col-span-7 h-full bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 rounded-lg p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Subject mastery &amp; readiness</h3>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Updated today</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <!-- Math -->
+            <div class="p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-between gap-gutter-md flex-wrap">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-low text-light-primary shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">functions</span>
+                </span>
+                <div>
+                  <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">AP Calculus AB · Unit 3</p>
+                  <p class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Due today · Focus: Chain Rule</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">75%</span>
+                <span class="px-3 py-1 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-sm" data-design-text-token="label-sm">Test ready</span>
+              </div>
+            </div>
+
+            <!-- History -->
+            <div class="p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-between gap-gutter-md flex-wrap">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-accent-sun text-on-accent-sun shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">history_edu</span>
+                </span>
+                <div>
+                  <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">World History · Industrial Revolution</p>
+                  <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Strong in source evidence</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">84%</span>
+                <span class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">On track</span>
+              </div>
+            </div>
+
+            <!-- Spanish -->
+            <div class="p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-between gap-gutter-md flex-wrap">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-success-container text-on-success-container shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">translate</span>
+                </span>
+                <div>
+                  <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Spanish III · Preterite vs. Imperfect</p>
+                  <p class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Needs practice: Habitual past</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <span class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">68%</span>
+                <span class="px-3 py-1 rounded-full bg-accent-sun text-on-accent-sun font-label text-label-sm" data-design-text-token="label-sm">Review gaps</span>
+              </div>
+            </div>
+
+            <!-- Biology -->
+            <div class="p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-between gap-gutter-md flex-wrap">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-variant text-light-on-surface-variant shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">biotech</span>
+                </span>
+                <div>
+                  <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">AP Biology · Cellular Respiration</p>
+                  <p class="font-label text-label-sm text-success" data-design-text-token="label-sm">Unit mastered · 100% lab check</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <span class="font-mono text-mono-md text-success tabular-nums" data-design-text-token="mono-md">92%</span>
+                <span class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Mastered</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right 5 cols: Recent Badges & Next Milestone -->
+        <article class="lg:col-span-5 h-full bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 rounded-lg p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Badges &amp; milestones</h3>
+            <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">6 earned</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="p-gutter-md rounded-md bg-light-surface-container-low flex items-center gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-accent-sun text-on-accent-sun shrink-0">
+                <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+              </span>
+              <div>
+                <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">5-Day Momentum</p>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Practiced 5 days in a row without skipping.</p>
+              </div>
+            </div>
+
+            <div class="p-gutter-md rounded-md bg-light-surface-container-low flex items-center gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-success-container text-on-success-container shrink-0">
+                <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+              </span>
+              <div>
+                <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Evidence Sleuth</p>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Cited 5 primary-source quotes first try.</p>
+              </div>
+            </div>
+
+            <div class="p-gutter-md rounded-md border-2 border-dashed border-light-outline-variant bg-light-surface-container-lowest flex items-center gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-high text-light-on-surface-variant shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lock_open</span>
+              </span>
+              <div>
+                <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Next: Level 8 · Concept Strategist</p>
+                <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Complete AP Calculus Unit 3 (+180 XP) to unlock.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const bloomData = {
+        all: {
+          scores: [94, 88, 79, 64, 72],
+          insight: 'Your strongest skill is recall (94%), while Analyze (64%) is your biggest score booster—practice multi-step chain rule breakdowns and primary-source evidence matching.'
+        },
+        math: {
+          scores: [92, 85, 76, 60, 68],
+          insight: 'AP Calculus AB: Strong on derivative rules (92%). Focus on Analyze (60%) by sequencing multi-step Chain Rule problems.'
+        },
+        history: {
+          scores: [96, 90, 82, 78, 80],
+          insight: 'World History: Great balance across levels. Keep citing primary-source quotes directly to push Analyze above 85%.'
+        },
+        languages: {
+          scores: [90, 82, 70, 56, 62],
+          insight: 'Spanish III: Vocabulary recall is high (90%), while applying Preterite vs. Imperfect in context (56%) needs a quick 10-minute drill.'
+        },
+        biology: {
+          scores: [98, 95, 90, 86, 88],
+          insight: 'AP Biology: Mastered across all Bloom’s levels! Try a timed mixed review next week to keep Cellular Respiration fresh.'
+        }
+      };
+
+      const filterBtns = Array.from(document.querySelectorAll('.subject-filter-btn'));
+      const bloomRows = Array.from(document.querySelectorAll('.bloom-row'));
+      const insightText = document.getElementById('bloom-insight-text');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const subject = btn.getAttribute('data-subject');
+          const data = bloomData[subject] || bloomData.all;
+
+          filterBtns.forEach((b) => {
+            b.setAttribute('aria-selected', 'false');
+            b.classList.remove('bg-light-primary', 'text-light-on-primary');
+            b.classList.add('bg-light-surface-variant', 'text-light-on-surface-variant');
+          });
+          btn.setAttribute('aria-selected', 'true');
+          btn.classList.remove('bg-light-surface-variant', 'text-light-on-surface-variant');
+          btn.classList.add('bg-light-primary', 'text-light-on-primary');
+
+          bloomRows.forEach((row, idx) => {
+            const pct = data.scores[idx];
+            const pctEl = row.querySelector('.bloom-pct');
+            const barEl = row.querySelector('.bloom-bar');
+            pctEl.textContent = pct + '%';
+            barEl.style.width = pct + '%';
+          });
+          insightText.textContent = data.insight;
+        });
+      });
+
+      const dayBtns = Array.from(document.querySelectorAll('.day-bar-btn'));
+      const dayTitle = document.getElementById('day-readout-title');
+      const dayMeta = document.getElementById('day-readout-meta');
+      const dayAcc = document.getElementById('day-readout-acc');
+
+      dayBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const day = btn.getAttribute('data-day');
+          const mins = btn.getAttribute('data-mins');
+          const qs = btn.getAttribute('data-qs');
+          const acc = btn.getAttribute('data-acc');
+          dayTitle.textContent = day + ' · Study session';
+          dayMeta.textContent = mins + ' min · ' + qs + ' questions solved';
+          dayAcc.textContent = acc + ' accuracy';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
